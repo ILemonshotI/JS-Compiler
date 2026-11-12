@@ -10,19 +10,16 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 
 /**
- * Usage:
- *   Main                        -> lexes tests/all_special_cases.js
- *   Main file1.js file2.js      -> lexes the given files
- *   Main --save file.js         -> also writes the output to tests/expected/file.txt
- *                                  (use this after adding a new test file, then
- *                                   CHECK the .txt by hand before committing it)
+ * Main                   -> lexes tests/all_special_cases.js
+ * Main a.js b.js         -> lexes the given files
+ * Main --save file.js    -> also saves the output to tests/expected/file.txt
  */
 public class Main {
 
     private static final String DEFAULT_FILE = "tests/all_special_cases.js";
 
     public static void main(String[] args) throws IOException {
-        // windows console likes to mangle non-ascii chars otherwise
+        // so non-ascii chars print right on windows
         PrintStream console = new PrintStream(System.out, true, StandardCharsets.UTF_8);
 
         boolean save = false;

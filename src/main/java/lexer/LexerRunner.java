@@ -11,28 +11,19 @@ import java.util.Comparator;
 import java.util.List;
 
 /**
- * Runs the lexer over some input and builds the output in the format the
- * assignment wants:
- *
- *   --- Tokens Found ---
- *   Text: [var] -> Type: VAR (1:1)
- *   ...
- *   --- Lexical Errors: N ---
- *   Error at 3:9 message
- *
- * Kept separate from Main so the tests can call it directly.
+ * Runs the lexer and returns the tokens and errors as text.
+ * Separate from Main so the tests can use it.
  */
 public class LexerRunner {
 
-    // ANTLR counts columns from 0, editors (IntelliJ, VS Code) count from 1.
-    // we print 1-based so you can jump straight to the spot in the editor.
+    // ANTLR columns start at 0, editors start at 1
     private static final int COLUMN_OFFSET = 1;
 
     public static String run(CharStream input) {
         JSLexer lexer = new JSLexer(input);
 
         List<LexError> errors = new ArrayList<>();
-        lexer.removeErrorListeners();   // default one just prints to stderr
+        lexer.removeErrorListeners();   // default one prints to stderr
         lexer.addErrorListener(new BaseErrorListener() {
             @Override
             public void syntaxError(Recognizer<?, ?> recognizer, Object offendingSymbol,
@@ -45,7 +36,7 @@ public class LexerRunner {
         out.append("--- Tokens Found ---\n");
 
         for (Token t : lexer.getAllTokens()) {
-            if (t.getChannel() == JSLexer.ERRORS) continue;   // already reported as an error
+            if (t.getChannel() == JSLexer.ERRORS) continue;   // already in the errors list
 
             out.append("Text: [").append(printable(t.getText())).append("]")
                .append(" -> Type: ").append(JSLexer.VOCABULARY.getSymbolicName(t.getType()))
@@ -53,7 +44,7 @@ public class LexerRunner {
                .append(t.getCharPositionInLine() + COLUMN_OFFSET).append(")\n");
         }
 
-        // the template error is found at EOF, so sort to keep everything in file order
+        // template errors show up at EOF, so sort by position
         errors.sort(Comparator.comparingInt((LexError e) -> e.line).thenComparingInt(e -> e.column));
 
         out.append("--- Lexical Errors: ").append(errors.size()).append(" ---\n");
@@ -64,8 +55,7 @@ public class LexerRunner {
         return out.toString();
     }
 
-    /** Multi-line tokens (comments, templates, continued strings) would break the
-     *  one-token-per-line output, so show line breaks and tabs as \n \r \t. */
+    // keep multi-line tokens on one line
     private static String printable(String text) {
         return text.replace("\r", "\\r").replace("\n", "\\n").replace("\t", "\\t");
     }

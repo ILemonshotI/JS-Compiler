@@ -17,12 +17,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * For every tests/X.js there should be a tests/expected/X.txt with the output
- * we checked by hand. This runs the lexer on each .js and compares.
- *
- * Added a new test file? run:  Main --save tests/yourfile.js
- * then open tests/expected/yourfile.txt and actually READ it before committing,
- * otherwise we're just testing that the lexer agrees with itself.
+ * Lexes every tests/X.js and compares it with tests/expected/X.txt.
+ * New expected files come from Main --save, check them by hand first.
  */
 class ExpectedOutputTest {
 
@@ -46,7 +42,7 @@ class ExpectedOutputTest {
             String expected = Files.readString(expectedFile, StandardCharsets.UTF_8);
             String actual = LexerRunner.run(CharStreams.fromPath(js, StandardCharsets.UTF_8));
 
-            // git on windows may turn \n into \r\n in the checked-out files, ignore that
+            // ignore line ending differences
             assertEquals(normalize(expected), normalize(actual), "output changed for " + js);
         }));
     }

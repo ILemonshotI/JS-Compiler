@@ -32,8 +32,7 @@
 
     <build>
         <plugins>
-            <!-- turns src/main/antlr4/lexer/JSLexer.g4 into JSLexer.java
-                 (ends up in target/generated-sources/antlr4, package "lexer") -->
+            <!-- generates JSLexer.java from JSLexer.g4 -->
             <plugin>
                 <groupId>org.antlr</groupId>
                 <artifactId>antlr4-maven-plugin</artifactId>
@@ -53,14 +52,14 @@
                 <version>3.13.0</version>
             </plugin>
 
-            <!-- runs the tests in src/test (needs a recent version for JUnit 5) -->
+            <!-- runs the JUnit 5 tests -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.5.2</version>
             </plugin>
 
-            <!-- lets you run Main from maven:  mvn compile exec:java -Dexec.args="tests/errors.js" -->
+            <!-- mvn compile exec:java -Dexec.args="tests/errors.js" -->
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>exec-maven-plugin</artifactId>

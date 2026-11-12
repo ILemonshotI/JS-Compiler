@@ -8,24 +8,18 @@ import java.util.ArrayDeque;
 import java.util.Deque;
 
 /**
- * Java side of the lexer. JSLexer (generated from JSLexer.g4) extends this,
- * so the grammar can call these methods from its actions / predicates.
- *
- * Three jobs:
- *   1. count braces inside ${ ... } so we know which "}" closes it
- *   2. decide if "/" is a regex or a divide
- *   3. turn tokens on the ERRORS channel into error messages
+ * Code the grammar calls: brace counting in templates, regex vs divide,
+ * and error reporting.
  */
 public abstract class JSLexerBase extends Lexer {
 
-    // one counter per open "${". the number = how many normal "{" are open
-    // inside that expression right now. stack because templates can nest.
+    // one counter per open "${", counts the "{" opened inside it
     private final Deque<Integer> templateBraces = new ArrayDeque<>();
 
-    // where each open backtick started, for the "unterminated template" error
+    // backtick positions, for the unterminated template error
     private final Deque<int[]> templateStarts = new ArrayDeque<>();
 
-    // last token that actually means something (no comments / errors)
+    // last real token, used by regexAllowed()
     private Token lastToken = null;
 
     private boolean reportedEofErrors = false;
@@ -34,13 +28,8 @@ public abstract class JSLexerBase extends Lexer {
         super(input);
     }
 
-    // ------------------------------------------------------------------
-    // braces + templates
-    // ------------------------------------------------------------------
-
     protected void onTemplateStart() {
-        // careful: getLine()/getCharPositionInLine() here would give the position
-        // AFTER the backtick (the action runs once it's matched), so use the token start
+        // getLine() is already past the backtick here, use the token start
         templateStarts.push(new int[] { _tokenStartLine, _tokenStartCharPositionInLine });
     }
 
@@ -53,35 +42,26 @@ public abstract class JSLexerBase extends Lexer {
     }
 
     protected void onOpenBrace() {
-        // only matters when we're inside a ${ }, otherwise nothing to track
         if (!templateBraces.isEmpty()) {
             templateBraces.push(templateBraces.pop() + 1);
         }
     }
 
     protected void onCloseBrace() {
-        if (templateBraces.isEmpty()) return;   // normal block / object brace
+        if (templateBraces.isEmpty()) return;
 
         int open = templateBraces.pop();
         if (open == 0) {
-            // this "}" closes the ${ -> go back to reading template text
+            // closes the ${, back to template text
             setType(JSLexer.TEMPLATE_EXPR_END);
             popMode();
         } else {
-            templateBraces.push(open - 1);      // closes something like ${ {a:1} }
+            templateBraces.push(open - 1);
         }
     }
 
-    // ------------------------------------------------------------------
-    // regex vs divide
-    // ------------------------------------------------------------------
-
-    /**
-     * After something that is a value, "/" means divide:  a / b,  (x) / 2,  arr[0] / 3
-     * Anywhere else it starts a regex:  x = /ab+c/,  return /x/,  ( /x/ )
-     * Same trick the grammars-v4 JavaScript lexer uses. Not perfect (a "}" can
-     * end a block or an object) but good enough for real code.
-     */
+    // after a value "/" is divide (a / b), otherwise it's a regex (x = /ab/).
+    // not perfect since "}" can end a block or an object
     protected boolean regexAllowed() {
         if (lastToken == null) return true;
 
@@ -112,10 +92,6 @@ public abstract class JSLexerBase extends Lexer {
         }
     }
 
-    // ------------------------------------------------------------------
-    // errors
-    // ------------------------------------------------------------------
-
     @Override
     public Token nextToken() {
         Token t = super.nextToken();
@@ -128,8 +104,7 @@ public abstract class JSLexerBase extends Lexer {
 
         if (t.getType() == Token.EOF && !reportedEofErrors) {
             reportedEofErrors = true;
-            // still inside a template when the file ended. report it where the
-            // outermost unclosed backtick was, that's where the mistake is
+            // file ended inside a template, report at the outermost backtick
             if (!templateStarts.isEmpty()) {
                 int[] pos = templateStarts.peekLast();
                 report(pos[0], pos[1], "Unterminated template literal");
@@ -155,7 +130,6 @@ public abstract class JSLexerBase extends Lexer {
     }
 
     private void report(int line, int column, String message) {
-        // goes to whatever error listener Main/LexerRunner attached
         getErrorListenerDispatch().syntaxError(this, null, line, column, message, null);
     }
 
