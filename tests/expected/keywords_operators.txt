@@ -390,5 +390,5 @@ Text: [.5] -> Type: FLOAT (29:12)
 Text: [:] -> Type: COLON (29:14)
 Text: [1] -> Type: INTEGER (29:15)
 Text: [;] -> Type: SEMICOLON (29:16)
-Text: [// ? then .5, NOT ?.] -> Type: SINGLE_LINE_COMMENT (29:27)
+Text: [// ? then .5, not ?.] -> Type: SINGLE_LINE_COMMENT (29:27)
 --- Lexical Errors: 0 ---

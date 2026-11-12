@@ -18,7 +18,7 @@ channels { ERRORS }
 tokens { TEMPLATE_EXPR_END }
 
 
-// ---------- comments ----------
+// comments
 // HIDDEN instead of skip so we can still print them
 
 MULTI_LINE_COMMENT  : '/*' .*? '*/'                -> channel(HIDDEN) ;
@@ -28,7 +28,7 @@ SINGLE_LINE_COMMENT : '//' ~[\r\n\u2028\u2029]*    -> channel(HIDDEN) ;
 UNTERMINATED_COMMENT : '/*' ( ~'*' | '*'+ ~[*/] )* '*'* EOF -> channel(ERRORS) ;
 
 
-// ---------- regex  /ab+c/gi ----------
+// regex  /ab+c/gi
 // regexAllowed() checks the previous token to tell regex from divide.
 // above the operators so "/=abc/" is still a regex
 
@@ -43,7 +43,7 @@ fragment RegexBackslash : '\\' ~[\r\n\u2028\u2029] ;
 fragment RegexClass     : '[' ( ~[\]\\\r\n\u2028\u2029] | RegexBackslash )* ']' ;
 
 
-// ---------- operators ----------
+// operators
 
 OPEN_BRACE    : '{' { onOpenBrace(); } ;
 CLOSE_BRACE   : '}' { onCloseBrace(); } ;   // can become TEMPLATE_EXPR_END
@@ -115,13 +115,13 @@ OR_ASSIGN            : '||=' ;
 NULLISH_ASSIGN       : '??=' ;
 
 
-// ---------- null / boolean ----------
+// null / boolean
 
 NULL_LITERAL : 'null' ;
 BOOLEAN      : 'true' | 'false' ;
 
 
-// ---------- keywords ----------
+// keywords
 // must stay above IDENTIFIER. of/get/set/from/as are left out on purpose,
 // they're only keywords in some places so the parser handles them
 
@@ -175,7 +175,7 @@ PROTECTED  : 'protected' ;
 PUBLIC     : 'public' ;
 
 
-// ---------- numbers ----------
+// numbers
 // "_" only between digits: 1_000 ok, 1__0 / _1 / 1_ not
 // BIGINT first so 123n isn't read as 123 then n
 
@@ -212,7 +212,7 @@ fragment BinaryDigits : [01] ( '_'? [01] )* ;
 fragment HexDigit     : [0-9a-fA-F] ;
 
 
-// ---------- strings ----------
+// strings
 // no raw newlines inside, but backslash + newline continues the string
 
 STRING
@@ -247,14 +247,14 @@ UNTERMINATED_STRING
     ;
 
 
-// ---------- templates  `...${expr}...` ----------
+// templates  `...${expr}...`
 // "`" pushes TEMPLATE mode, "${" pushes normal mode back, and the matching
 // "}" pops it (onCloseBrace). modes are a stack so nesting just works
 
 TEMPLATE_START : '`' { onTemplateStart(); } -> pushMode(TEMPLATE) ;
 
 
-// ---------- identifiers ----------
+// identifiers
 // unicode letters, $ and _.  #name is a private class field
 
 IDENTIFIER         : IdStart IdPart* ;
@@ -265,7 +265,7 @@ fragment IdPart        : [\p{ID_Continue}$\u200C\u200D] | UnicodeEscape ;
 fragment UnicodeEscape : '\\u' HexDigit HexDigit HexDigit HexDigit | '\\u{' HexDigit+ '}' ;
 
 
-// ---------- whitespace ----------
+// whitespace
 
 WHITESPACE      : [\t\u000B\u000C\u0020\u00A0\uFEFF\p{Zs}]+ -> skip ;
 LINE_TERMINATOR : [\r\n\u2028\u2029]+                       -> skip ;

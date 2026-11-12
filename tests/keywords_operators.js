@@ -26,4 +26,4 @@ a && b || c ?? d;
 a++; --b;
 let fn = (p, ...rest) => p?.q?.[0]?.(1);
 let t = ok ? .5 : 1;
-let u = ok?.5:1;          // ? then .5, NOT ?.
+let u = ok?.5:1;          // ? then .5, not ?.
