@@ -1,0 +1,552 @@
+--- Parse Tree ---
+Program
+  SourceElement > StatementListItem > Declaration > FunctionDeclaration
+    'function'
+    Identifier > 'add'
+    FormalParameters
+      '('
+      BindingElement > BindingTarget > Identifier > 'a'
+      ','
+      BindingElement
+        BindingTarget > Identifier > 'b'
+        '='
+        PrimaryExpression > Primary > Literal > NumericLiteral > '1'
+      ','
+      RestElement
+        '...'
+        BindingTarget > Identifier > 'rest'
+      ')'
+    FunctionBody
+      '{'
+      StatementListItem > Statement > ReturnStatement
+        'return'
+        ExpressionSequence > AdditiveExpression
+          PrimaryExpression > Primary > Identifier > 'a'
+          '+'
+          PrimaryExpression > Primary > Identifier > 'b'
+        Eos > ';'
+      '}'
+  SourceElement > StatementListItem > Declaration
+    LexicalDeclaration
+      'const'
+      VariableDeclarator
+        BindingTarget > Identifier > 'sub'
+        '='
+        PrimaryExpression > Primary > FunctionExpression
+          'function'
+          FormalParameters
+            '('
+            BindingElement > BindingTarget > Identifier > 'a'
+            ','
+            BindingElement > BindingTarget > Identifier > 'b'
+            ')'
+          FunctionBody
+            '{'
+            StatementListItem > Statement > ReturnStatement
+              'return'
+              ExpressionSequence > AdditiveExpression
+                PrimaryExpression > Primary > Identifier > 'a'
+                '-'
+                PrimaryExpression > Primary > Identifier > 'b'
+              Eos > ';'
+            '}'
+    Eos > ';'
+  SourceElement > StatementListItem > Declaration
+    LexicalDeclaration
+      'const'
+      VariableDeclarator
+        BindingTarget > Identifier > 'square'
+        '='
+        ArrowFunction
+          ArrowParameters > Identifier > 'x'
+          '=>'
+          MultiplicativeExpression
+            PrimaryExpression > Primary > Identifier > 'x'
+            '*'
+            PrimaryExpression > Primary > Identifier > 'x'
+    Eos > ';'
+  SourceElement > StatementListItem > Declaration
+    LexicalDeclaration
+      'const'
+      VariableDeclarator
+        BindingTarget > Identifier > 'makePoint'
+        '='
+        ArrowFunction
+          ArrowParameters > FormalParameters
+            '('
+            BindingElement > BindingTarget > Identifier > 'x'
+            ','
+            BindingElement > BindingTarget > Identifier > 'y'
+            ')'
+          '=>'
+          PrimaryExpression > Primary
+            '('
+            ExpressionSequence > PrimaryExpression > Primary > ObjectLiteral
+              '{'
+              ShorthandProperty > Identifier > 'x'
+              ','
+              ShorthandProperty > Identifier > 'y'
+              '}'
+            ')'
+    Eos > ';'
+  SourceElement > StatementListItem > Declaration
+    LexicalDeclaration
+      'const'
+      VariableDeclarator
+        BindingTarget > Identifier > 'log'
+        '='
+        ArrowFunction
+          ArrowParameters > FormalParameters
+            '('
+            BindingElement > BindingTarget > Identifier > 'msg'
+            ')'
+          '=>'
+          FunctionBody
+            '{'
+            StatementListItem > Statement > ExpressionStatement
+              ExpressionSequence > CallExpression
+                MemberExpression
+                  PrimaryExpression > Primary > Identifier > 'console'
+                  '.'
+                  IdentifierName > Identifier > 'log'
+                Arguments
+                  '('
+                  Argument > PrimaryExpression > Primary > Identifier > 'msg'
+                  ')'
+              Eos > ';'
+            '}'
+    Eos > ';'
+  SourceElement > StatementListItem > Declaration
+    LexicalDeclaration
+      'const'
+      VariableDeclarator
+        BindingTarget > Identifier > 'twice'
+        '='
+        ArrowFunction
+          ArrowParameters > Identifier > 'fn'
+          '=>'
+          ArrowFunction
+            ArrowParameters > Identifier > 'x'
+            '=>'
+            CallExpression
+              PrimaryExpression > Primary > Identifier > 'fn'
+              Arguments
+                '('
+                Argument > CallExpression
+                  PrimaryExpression > Primary > Identifier > 'fn'
+                  Arguments
+                    '('
+                    Argument > PrimaryExpression > Primary > Identifier > 'x'
+                    ')'
+                ')'
+    Eos > ';'
+  SourceElement > StatementListItem > Statement > ExpressionStatement
+    ExpressionSequence > CallExpression
+      MemberExpression
+        CallExpression
+          MemberExpression
+            CallExpression
+              MemberExpression
+                PrimaryExpression > Primary > ArrayLiteral
+                  '['
+                  ArrayElement > PrimaryExpression > Primary > Literal > NumericLiteral > '1'
+                  ','
+                  ArrayElement > PrimaryExpression > Primary > Literal > NumericLiteral > '2'
+                  ','
+                  ArrayElement > PrimaryExpression > Primary > Literal > NumericLiteral > '3'
+                  ']'
+                '.'
+                IdentifierName > Identifier > 'map'
+              Arguments
+                '('
+                Argument > ArrowFunction
+                  ArrowParameters > Identifier > 'x'
+                  '=>'
+                  MultiplicativeExpression
+                    PrimaryExpression > Primary > Identifier > 'x'
+                    '*'
+                    PrimaryExpression > Primary > Literal > NumericLiteral > '2'
+                ')'
+            '.'
+            IdentifierName > Identifier > 'filter'
+          Arguments
+            '('
+            Argument > PrimaryExpression > Primary > FunctionExpression
+              'function'
+              FormalParameters
+                '('
+                BindingElement > BindingTarget > Identifier > 'x'
+                ')'
+              FunctionBody
+                '{'
+                StatementListItem > Statement > ReturnStatement
+                  'return'
+                  ExpressionSequence > RelationalExpression
+                    PrimaryExpression > Primary > Identifier > 'x'
+                    '>'
+                    PrimaryExpression > Primary > Literal > NumericLiteral > '2'
+                  Eos > ';'
+                '}'
+            ')'
+        '.'
+        IdentifierName > Identifier > 'reduce'
+      Arguments
+        '('
+        Argument > ArrowFunction
+          ArrowParameters > FormalParameters
+            '('
+            BindingElement > BindingTarget > Identifier > 'a'
+            ','
+            BindingElement > BindingTarget > Identifier > 'b'
+            ')'
+          '=>'
+          AdditiveExpression
+            PrimaryExpression > Primary > Identifier > 'a'
+            '+'
+            PrimaryExpression > Primary > Identifier > 'b'
+        ','
+        Argument > PrimaryExpression > Primary > Literal > NumericLiteral > '0'
+        ')'
+    Eos > ';'
+  SourceElement > StatementListItem > Statement > ExpressionStatement
+    ExpressionSequence > CallExpression
+      PrimaryExpression > Primary
+        '('
+        ExpressionSequence > PrimaryExpression > Primary > FunctionExpression
+          'function'
+          FormalParameters
+            '('
+            ')'
+          FunctionBody
+            '{'
+            StatementListItem > Statement
+              VariableDeclaration
+                'var'
+                VariableDeclarator
+                  BindingTarget > Identifier > 'hidden'
+                  '='
+                  PrimaryExpression > Primary > Literal > NumericLiteral > '1'
+              Eos > ';'
+            '}'
+        ')'
+      Arguments
+        '('
+        ')'
+    Eos > ';'
+  SourceElement > StatementListItem > Statement > ExpressionStatement
+    ExpressionSequence > CallExpression
+      PrimaryExpression > Primary
+        '('
+        ExpressionSequence > ArrowFunction
+          ArrowParameters > FormalParameters
+            '('
+            ')'
+          '=>'
+          FunctionBody
+            '{'
+            '}'
+        ')'
+      Arguments
+        '('
+        ')'
+    Eos > ';'
+  SourceElement > StatementListItem > Declaration > FunctionDeclaration
+    'async'
+    'function'
+    Identifier > 'load'
+    FormalParameters
+      '('
+      BindingElement > BindingTarget > Identifier > 'url'
+      ')'
+    FunctionBody
+      '{'
+      StatementListItem > Declaration
+        LexicalDeclaration
+          'const'
+          VariableDeclarator
+            BindingTarget > Identifier > 'res'
+            '='
+            UnaryExpression
+              'await'
+              CallExpression
+                PrimaryExpression > Primary > Identifier > 'fetch'
+                Arguments
+                  '('
+                  Argument > PrimaryExpression > Primary > Identifier > 'url'
+                  ')'
+        Eos > ';'
+      StatementListItem > Statement > ReturnStatement
+        'return'
+        ExpressionSequence > UnaryExpression
+          'await'
+          CallExpression
+            MemberExpression
+              PrimaryExpression > Primary > Identifier > 'res'
+              '.'
+              IdentifierName > Identifier > 'json'
+            Arguments
+              '('
+              ')'
+        Eos > ';'
+      '}'
+  SourceElement > StatementListItem > Declaration
+    LexicalDeclaration
+      'const'
+      VariableDeclarator
+        BindingTarget > Identifier > 'loadAll'
+        '='
+        ArrowFunction
+          'async'
+          ArrowParameters > FormalParameters
+            '('
+            BindingElement > BindingTarget > Identifier > 'urls'
+            ')'
+          '=>'
+          FunctionBody
+            '{'
+            StatementListItem > Statement > ForOfStatement
+              'for'
+              'await'
+              '('
+              ForTarget
+                'const'
+                BindingTarget > Identifier > 'u'
+              'of'
+              PrimaryExpression > Primary > Identifier > 'urls'
+              ')'
+              Statement > ExpressionStatement
+                ExpressionSequence > UnaryExpression
+                  'await'
+                  CallExpression
+                    PrimaryExpression > Primary > Identifier > 'load'
+                    Arguments
+                      '('
+                      Argument > PrimaryExpression > Primary > Identifier > 'u'
+                      ')'
+                Eos > ';'
+            '}'
+    Eos > ';'
+  SourceElement > StatementListItem > Declaration
+    LexicalDeclaration
+      'const'
+      VariableDeclarator
+        BindingTarget > Identifier > 'later'
+        '='
+        ArrowFunction
+          'async'
+          ArrowParameters > Identifier > 'x'
+          '=>'
+          PrimaryExpression > Primary > Identifier > 'x'
+    Eos > ';'
+  SourceElement > StatementListItem > Declaration > FunctionDeclaration
+    'function'
+    '*'
+    Identifier > 'counter'
+    FormalParameters
+      '('
+      ')'
+    FunctionBody
+      '{'
+      StatementListItem > Declaration
+        LexicalDeclaration
+          'let'
+          VariableDeclarator
+            BindingTarget > Identifier > 'i'
+            '='
+            PrimaryExpression > Primary > Literal > NumericLiteral > '0'
+        Eos > ';'
+      StatementListItem > Statement > WhileStatement
+        'while'
+        '('
+        ExpressionSequence > PrimaryExpression > Primary > Literal > 'true'
+        ')'
+        Statement > ExpressionStatement
+          ExpressionSequence > YieldExpression
+            'yield'
+            PostfixExpression
+              PrimaryExpression > Primary > Identifier > 'i'
+              '++'
+          Eos > ';'
+      '}'
+  SourceElement > StatementListItem > Declaration > FunctionDeclaration
+    'function'
+    '*'
+    Identifier > 'both'
+    FormalParameters
+      '('
+      ')'
+    FunctionBody
+      '{'
+      StatementListItem > Statement > ExpressionStatement
+        ExpressionSequence > YieldExpression
+          'yield'
+          '*'
+          CallExpression
+            PrimaryExpression > Primary > Identifier > 'counter'
+            Arguments
+              '('
+              ')'
+        Eos > ';'
+      StatementListItem > Statement > ExpressionStatement
+        ExpressionSequence > YieldExpression > 'yield'
+        Eos > ';'
+      '}'
+  SourceElement > StatementListItem > Declaration > ClassDeclaration
+    'class'
+    Identifier > 'Animal'
+    ClassTail
+      'extends'
+      PrimaryExpression > Primary > Identifier > 'Base'
+      '{'
+      ClassElement
+        PropertyName > '#name'
+        '='
+        PrimaryExpression > Primary > Literal > '"cat"'
+        Eos > ';'
+      ClassElement
+        'static'
+        PropertyName > IdentifierName > Identifier > 'count'
+        '='
+        PrimaryExpression > Primary > Literal > NumericLiteral > '0'
+        Eos > ';'
+      ClassElement > Method
+        PropertyName > IdentifierName > Identifier > 'constructor'
+        FormalParameters
+          '('
+          BindingElement > BindingTarget > Identifier > 'name'
+          ')'
+        FunctionBody
+          '{'
+          StatementListItem > Statement > ExpressionStatement
+            ExpressionSequence > CallExpression
+              PrimaryExpression > Primary > 'super'
+              Arguments
+                '('
+                Argument > PrimaryExpression > Primary > Identifier > 'name'
+                ')'
+            Eos > ';'
+          StatementListItem > Statement > ExpressionStatement
+            ExpressionSequence > AssignmentExpression
+              MemberExpression
+                PrimaryExpression > Primary > 'this'
+                '.'
+                '#name'
+              AssignmentOperator > '='
+              PrimaryExpression > Primary > Identifier > 'name'
+            Eos > ';'
+          '}'
+      ClassElement > Getter
+        'get'
+        PropertyName > IdentifierName > Identifier > 'name'
+        '('
+        ')'
+        FunctionBody
+          '{'
+          StatementListItem > Statement > ReturnStatement
+            'return'
+            ExpressionSequence > MemberExpression
+              PrimaryExpression > Primary > 'this'
+              '.'
+              '#name'
+            Eos > ';'
+          '}'
+      ClassElement > Setter
+        'set'
+        PropertyName > IdentifierName > Identifier > 'name'
+        '('
+        BindingElement > BindingTarget > Identifier > 'value'
+        ')'
+        FunctionBody
+          '{'
+          StatementListItem > Statement > ExpressionStatement
+            ExpressionSequence > AssignmentExpression
+              MemberExpression
+                PrimaryExpression > Primary > 'this'
+                '.'
+                '#name'
+              AssignmentOperator > '='
+              PrimaryExpression > Primary > Identifier > 'value'
+            Eos > ';'
+          '}'
+      ClassElement
+        'static'
+        Method
+          PropertyName > IdentifierName > Identifier > 'create'
+          FormalParameters
+            '('
+            ')'
+          FunctionBody
+            '{'
+            StatementListItem > Statement > ReturnStatement
+              'return'
+              ExpressionSequence > MemberExpression
+                PrimaryExpression > Primary > NewExpression
+                  'new'
+                  NewTarget > Primary > Identifier > 'Animal'
+                  Arguments
+                    '('
+                    Argument > PrimaryExpression > Primary > Literal > '"x"'
+                    ')'
+                '.'
+                IdentifierName > Identifier > 'name'
+              Eos > ';'
+            '}'
+      ClassElement > Method
+        'async'
+        '*'
+        PropertyName > IdentifierName > Identifier > 'walk'
+        FormalParameters
+          '('
+          ')'
+        FunctionBody
+          '{'
+          StatementListItem > Statement > ExpressionStatement
+            ExpressionSequence > YieldExpression
+              'yield'
+              PrimaryExpression > Primary > Literal > NumericLiteral > '1'
+            Eos > ';'
+          '}'
+      '}'
+  SourceElement > StatementListItem > Declaration
+    LexicalDeclaration
+      'const'
+      VariableDeclarator
+        BindingTarget > Identifier > 'obj'
+        '='
+        PrimaryExpression > Primary > ObjectLiteral
+          '{'
+          MethodProperty > Method
+            PropertyName > IdentifierName > Identifier > 'run'
+            FormalParameters
+              '('
+              ')'
+            FunctionBody
+              '{'
+              '}'
+          ','
+          MethodProperty > Getter
+            'get'
+            PropertyName > IdentifierName > Identifier > 'size'
+            '('
+            ')'
+            FunctionBody
+              '{'
+              StatementListItem > Statement > ReturnStatement
+                'return'
+                ExpressionSequence > PrimaryExpression > Primary > Literal > NumericLiteral > '1'
+                Eos > ';'
+              '}'
+          ','
+          MethodProperty > Method
+            'async'
+            PropertyName > IdentifierName > Identifier > 'stop'
+            FormalParameters
+              '('
+              ')'
+            FunctionBody
+              '{'
+              '}'
+          '}'
+    Eos > ';'
+  EOF
+--- Syntax Errors: 0 ---

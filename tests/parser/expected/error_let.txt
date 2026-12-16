@@ -1,0 +1,2 @@
+--- Syntax Errors: 1 ---
+Error at 2:5 Unexpected token '=', expected a name

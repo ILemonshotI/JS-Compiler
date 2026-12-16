@@ -1,0 +1,123 @@
+--- Parse Tree ---
+Program
+  SourceElement > StatementListItem > Statement > ExpressionStatement
+    ExpressionSequence > MemberExpression
+      CallExpression
+        IndexExpression
+          MemberExpression
+            PrimaryExpression > Primary > Identifier > 'a'
+            '.'
+            IdentifierName > Identifier > 'b'
+          '['
+          ExpressionSequence > PrimaryExpression > Primary > Literal > NumericLiteral > '0'
+          ']'
+        Arguments
+          '('
+          Argument > PrimaryExpression > Primary > Literal > NumericLiteral > '1'
+          ')'
+      '.'
+      IdentifierName > Identifier > 'c'
+    Eos > ';'
+  SourceElement > StatementListItem > Statement > ExpressionStatement
+    ExpressionSequence > PostfixExpression
+      PrimaryExpression > Primary > Identifier > 'i'
+      '++'
+    Eos > ';'
+  SourceElement > StatementListItem > Statement > ExpressionStatement
+    ExpressionSequence > AndExpression
+      PrimaryExpression > Primary > Identifier > 'a'
+      '&&'
+      UnaryExpression
+        '!'
+        PrimaryExpression > Primary > Identifier > 'b'
+    Eos > ';'
+  SourceElement > StatementListItem > Statement > ExpressionStatement
+    ExpressionSequence > PowerExpression
+      PrimaryExpression > Primary > Literal > NumericLiteral > '2'
+      '**'
+      PowerExpression
+        PrimaryExpression > Primary > Literal > NumericLiteral > '3'
+        '**'
+        PrimaryExpression > Primary > Literal > NumericLiteral > '2'
+    Eos > ';'
+  SourceElement > StatementListItem > Statement > ExpressionStatement
+    ExpressionSequence > MultiplicativeExpression
+      MultiplicativeExpression
+        PrimaryExpression > Primary > Literal > NumericLiteral > '8'
+        '/'
+        PrimaryExpression > Primary > Literal > NumericLiteral > '4'
+      '/'
+      PrimaryExpression > Primary > Literal > NumericLiteral > '2'
+    Eos > ';'
+  SourceElement > StatementListItem > Statement > ExpressionStatement
+    ExpressionSequence > AdditiveExpression
+      AdditiveExpression
+        PrimaryExpression > Primary > Literal > NumericLiteral > '10'
+        '-'
+        PrimaryExpression > Primary > Literal > NumericLiteral > '4'
+      '-'
+      PrimaryExpression > Primary > Literal > NumericLiteral > '3'
+    Eos > ';'
+  SourceElement > StatementListItem > Statement > ExpressionStatement
+    ExpressionSequence > AdditiveExpression
+      PrimaryExpression > Primary > Literal > NumericLiteral > '1'
+      '+'
+      MultiplicativeExpression
+        PrimaryExpression > Primary > Literal > NumericLiteral > '2'
+        '*'
+        PrimaryExpression > Primary > Literal > NumericLiteral > '3'
+    Eos > ';'
+  SourceElement > StatementListItem > Statement > ExpressionStatement
+    ExpressionSequence > EqualityExpression
+      RelationalExpression
+        PrimaryExpression > Primary > Identifier > 'a'
+        '<'
+        PrimaryExpression > Primary > Identifier > 'b'
+      '=='
+      RelationalExpression
+        PrimaryExpression > Primary > Identifier > 'c'
+        '>'
+        PrimaryExpression > Primary > Identifier > 'd'
+    Eos > ';'
+  SourceElement > StatementListItem > Statement > ExpressionStatement
+    ExpressionSequence > AndExpression
+      AndExpression
+        PrimaryExpression > Primary > Identifier > 'a'
+        '&&'
+        PrimaryExpression > Primary > Identifier > 'b'
+      '&&'
+      PrimaryExpression > Primary > Identifier > 'c'
+    Eos > ';'
+  SourceElement > StatementListItem > Statement > ExpressionStatement
+    ExpressionSequence > OrExpression
+      PrimaryExpression > Primary > Identifier > 'a'
+      '||'
+      AndExpression
+        PrimaryExpression > Primary > Identifier > 'b'
+        '&&'
+        PrimaryExpression > Primary > Identifier > 'c'
+    Eos > ';'
+  SourceElement > StatementListItem > Statement > ExpressionStatement
+    ExpressionSequence > ConditionalExpression
+      PrimaryExpression > Primary > Identifier > 'a'
+      '?'
+      PrimaryExpression > Primary > Literal > NumericLiteral > '1'
+      ':'
+      ConditionalExpression
+        PrimaryExpression > Primary > Identifier > 'b'
+        '?'
+        PrimaryExpression > Primary > Literal > NumericLiteral > '2'
+        ':'
+        PrimaryExpression > Primary > Literal > NumericLiteral > '3'
+    Eos > ';'
+  SourceElement > StatementListItem > Statement > ExpressionStatement
+    ExpressionSequence > AssignmentExpression
+      PrimaryExpression > Primary > Identifier > 'a'
+      AssignmentOperator > '='
+      AssignmentExpression
+        PrimaryExpression > Primary > Identifier > 'b'
+        AssignmentOperator > '='
+        PrimaryExpression > Primary > Literal > NumericLiteral > '3'
+    Eos > ';'
+  EOF
+--- Syntax Errors: 0 ---

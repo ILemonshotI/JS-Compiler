@@ -7,10 +7,7 @@ import org.antlr.v4.runtime.Token;
 import java.util.ArrayDeque;
 import java.util.Deque;
 
-/**
- * Code the grammar calls: brace counting in templates, regex vs divide,
- * and error reporting.
- */
+
 public abstract class JSLexerBase extends Lexer {
 
     // one counter per open "${", counts the "{" opened inside it
@@ -29,7 +26,6 @@ public abstract class JSLexerBase extends Lexer {
     }
 
     protected void onTemplateStart() {
-        // getLine() is already past the backtick here, use the token start
         templateStarts.push(new int[] { _tokenStartLine, _tokenStartCharPositionInLine });
     }
 
@@ -60,8 +56,6 @@ public abstract class JSLexerBase extends Lexer {
         }
     }
 
-    // after a value "/" is divide (a / b), otherwise it's a regex (x = /ab/).
-    // not perfect since "}" can end a block or an object
     protected boolean regexAllowed() {
         if (lastToken == null) return true;
 

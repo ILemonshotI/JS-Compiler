@@ -7,12 +7,14 @@
     <groupId>edu.damascus.compilers</groupId>
     <artifactId>js-compiler</artifactId>
     <version>1.0</version>
-    <name>JS Compiler (part 1 - lexer)</name>
+    <name>JS Compiler (parts 1 and 2 - lexer and parser)</name>
 
     <properties>
         <maven.compiler.release>17</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <antlr.version>4.13.2</antlr.version>
+        <!-- for the parser: -Dexec.mainClass=parser.Main -->
+        <exec.mainClass>lexer.Main</exec.mainClass>
     </properties>
 
     <dependencies>
@@ -32,7 +34,7 @@
 
     <build>
         <plugins>
-            <!-- generates JSLexer.java from JSLexer.g4 -->
+            <!-- generates JSLexer.java and JSParser.java from the .g4 files -->
             <plugin>
                 <groupId>org.antlr</groupId>
                 <artifactId>antlr4-maven-plugin</artifactId>
@@ -64,9 +66,6 @@
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>exec-maven-plugin</artifactId>
                 <version>3.5.0</version>
-                <configuration>
-                    <mainClass>lexer.Main</mainClass>
-                </configuration>
             </plugin>
         </plugins>
     </build>

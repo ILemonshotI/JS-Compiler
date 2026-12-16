@@ -1,0 +1,11 @@
+--- Syntax Errors: 10 ---
+Error at 2:1 Invalid left-hand side in assignment
+Error at 3:1 Invalid left-hand side in assignment
+Error at 4:1 Invalid left-hand side expression in postfix operation
+Error at 5:7 Missing initializer in const declaration
+Error at 6:1 Unary operator before '**' needs parentheses, write (-a) ** b or -(a ** b)
+Error at 7:3 '??' can't be mixed with '||' or '&&' without parentheses
+Error at 8:1 'break' outside of a loop or switch
+Error at 9:1 'return' outside of a function
+Error at 10:16 'await' is only allowed inside an async function
+Error at 10:25 'yield' is only allowed inside a generator function

@@ -1,0 +1,449 @@
+--- Parse Tree ---
+Program
+  SourceElement > StatementListItem > Statement
+    VariableDeclaration
+      'var'
+      VariableDeclarator
+        BindingTarget > Identifier > 'a'
+        '='
+        PrimaryExpression > Primary > Literal > NumericLiteral > '1'
+      ','
+      VariableDeclarator > BindingTarget > Identifier > 'b'
+    Eos > ';'
+  SourceElement > StatementListItem > Declaration
+    LexicalDeclaration
+      'let'
+      VariableDeclarator
+        BindingTarget > Identifier > 'x'
+        '='
+        PrimaryExpression > Primary > Literal > NumericLiteral > '5'
+    Eos > ';'
+  SourceElement > StatementListItem > Declaration
+    LexicalDeclaration
+      'const'
+      VariableDeclarator
+        BindingTarget > Identifier > 'PI'
+        '='
+        PrimaryExpression > Primary > Literal > NumericLiteral > '3.14'
+    Eos > ';'
+  SourceElement > StatementListItem > Statement > ExpressionStatement
+    ExpressionSequence > AssignmentExpression
+      PrimaryExpression > Primary > Identifier > 'x'
+      AssignmentOperator > '+='
+      MultiplicativeExpression
+        PrimaryExpression > Primary > Identifier > 'a'
+        '*'
+        PrimaryExpression > Primary > Literal > NumericLiteral > '2'
+    Eos > ';'
+  SourceElement > StatementListItem > Declaration
+    LexicalDeclaration
+      'let'
+      VariableDeclarator
+        BindingTarget > ArrayPattern
+          '['
+          BindingElement > BindingTarget > Identifier > 'first'
+          ','
+          ','
+          BindingElement
+            BindingTarget > Identifier > 'third'
+            '='
+            PrimaryExpression > Primary > Literal > NumericLiteral > '3'
+          ','
+          RestElement
+            '...'
+            BindingTarget > Identifier > 'others'
+          ']'
+        '='
+        PrimaryExpression > Primary > ArrayLiteral
+          '['
+          ArrayElement > PrimaryExpression > Primary > Literal > NumericLiteral > '1'
+          ','
+          ArrayElement > PrimaryExpression > Primary > Literal > NumericLiteral > '2'
+          ']'
+    Eos > ';'
+  SourceElement > StatementListItem > Declaration
+    LexicalDeclaration
+      'let'
+      VariableDeclarator
+        BindingTarget > ObjectPattern
+          '{'
+          BindingProperty > Identifier > 'name'
+          ','
+          BindingProperty
+            PropertyName > IdentifierName > Identifier > 'age'
+            ':'
+            BindingElement
+              BindingTarget > Identifier > 'years'
+              '='
+              PrimaryExpression > Primary > Literal > NumericLiteral > '18'
+          '}'
+        '='
+        PrimaryExpression > Primary > ObjectLiteral
+          '{'
+          KeyValueProperty
+            PropertyName > IdentifierName > Identifier > 'name'
+            ':'
+            PrimaryExpression > Primary > Literal > '"Ali"'
+          '}'
+    Eos > ';'
+  SourceElement > StatementListItem > Statement > ExpressionStatement
+    ExpressionSequence > AssignmentExpression
+      PrimaryExpression > Primary > ArrayLiteral
+        '['
+        ArrayElement > PrimaryExpression > Primary > Identifier > 'a'
+        ','
+        ArrayElement > PrimaryExpression > Primary > Identifier > 'b'
+        ']'
+      AssignmentOperator > '='
+      PrimaryExpression > Primary > ArrayLiteral
+        '['
+        ArrayElement > PrimaryExpression > Primary > Identifier > 'b'
+        ','
+        ArrayElement > PrimaryExpression > Primary > Identifier > 'a'
+        ']'
+    Eos > ';'
+  SourceElement > StatementListItem > Statement > EmptyStatement > ';'
+  SourceElement > StatementListItem > Statement > IfStatement
+    'if'
+    '('
+    ExpressionSequence > RelationalExpression
+      PrimaryExpression > Primary > Identifier > 'x'
+      '>'
+      PrimaryExpression > Primary > Literal > NumericLiteral > '5'
+    ')'
+    Statement > Block
+      '{'
+      StatementListItem > Statement > ExpressionStatement
+        ExpressionSequence > PostfixExpression
+          PrimaryExpression > Primary > Identifier > 'x'
+          '--'
+        Eos > ';'
+      '}'
+    'else'
+    Statement > IfStatement
+      'if'
+      '('
+      ExpressionSequence > EqualityExpression
+        PrimaryExpression > Primary > Identifier > 'x'
+        '==='
+        PrimaryExpression > Primary > Literal > NumericLiteral > '5'
+      ')'
+      Statement > ExpressionStatement
+        ExpressionSequence > AssignmentExpression
+          PrimaryExpression > Primary > Identifier > 'x'
+          AssignmentOperator > '='
+          PrimaryExpression > Primary > Literal > NumericLiteral > '0'
+        Eos > ';'
+      'else'
+      Statement > Block
+        '{'
+        StatementListItem > Statement > ExpressionStatement
+          ExpressionSequence > PostfixExpression
+            PrimaryExpression > Primary > Identifier > 'x'
+            '++'
+          Eos > ';'
+        '}'
+  SourceElement > StatementListItem > Statement > SwitchStatement
+    'switch'
+    '('
+    ExpressionSequence > PrimaryExpression > Primary > Identifier > 'x'
+    ')'
+    '{'
+    CaseClause
+      'case'
+      ExpressionSequence > PrimaryExpression > Primary > Literal > NumericLiteral > '1'
+      ':'
+    CaseClause
+      'case'
+      ExpressionSequence > PrimaryExpression > Primary > Literal > NumericLiteral > '2'
+      ':'
+      StatementListItem > Statement > ExpressionStatement
+        ExpressionSequence > AssignmentExpression
+          PrimaryExpression > Primary > Identifier > 'a'
+          AssignmentOperator > '='
+          PrimaryExpression > Primary > Literal > '"small"'
+        Eos > ';'
+      StatementListItem > Statement > BreakStatement
+        'break'
+        Eos > ';'
+    DefaultClause
+      'default'
+      ':'
+      StatementListItem > Statement > ExpressionStatement
+        ExpressionSequence > AssignmentExpression
+          PrimaryExpression > Primary > Identifier > 'a'
+          AssignmentOperator > '='
+          PrimaryExpression > Primary > TemplateLiteral
+            '`'
+            'x is '
+            '${'
+            ExpressionSequence > AdditiveExpression
+              PrimaryExpression > Primary > Identifier > 'x'
+              '+'
+              PrimaryExpression > Primary > Literal > NumericLiteral > '1'
+            '}'
+            '`'
+        Eos > ';'
+    '}'
+  SourceElement > StatementListItem > Statement > ForStatement
+    'for'
+    '('
+    ForInit > LexicalDeclaration
+      'let'
+      VariableDeclarator
+        BindingTarget > Identifier > 'i'
+        '='
+        PrimaryExpression > Primary > Literal > NumericLiteral > '0'
+      ','
+      VariableDeclarator
+        BindingTarget > Identifier > 'n'
+        '='
+        PrimaryExpression > Primary > Literal > NumericLiteral > '10'
+    ';'
+    ExpressionSequence > RelationalExpression
+      PrimaryExpression > Primary > Identifier > 'i'
+      '<'
+      PrimaryExpression > Primary > Identifier > 'n'
+    ';'
+    ExpressionSequence > PostfixExpression
+      PrimaryExpression > Primary > Identifier > 'i'
+      '++'
+    ')'
+    Statement > Block
+      '{'
+      StatementListItem > Statement > IfStatement
+        'if'
+        '('
+        ExpressionSequence > MultiplicativeExpression
+          PrimaryExpression > Primary > Identifier > 'i'
+          '%'
+          PrimaryExpression > Primary > Literal > NumericLiteral > '2'
+        ')'
+        Statement > ContinueStatement
+          'continue'
+          Eos > ';'
+      StatementListItem > Statement > IfStatement
+        'if'
+        '('
+        ExpressionSequence > RelationalExpression
+          PrimaryExpression > Primary > Identifier > 'i'
+          '>'
+          PrimaryExpression > Primary > Literal > NumericLiteral > '8'
+        ')'
+        Statement > BreakStatement
+          'break'
+          Eos > ';'
+      '}'
+  SourceElement > StatementListItem > Statement > ForInStatement
+    'for'
+    '('
+    ForTarget
+      'const'
+      BindingTarget > Identifier > 'key'
+    'in'
+    ExpressionSequence > PrimaryExpression > Primary > ObjectLiteral
+      '{'
+      KeyValueProperty
+        PropertyName > IdentifierName > Identifier > 'p'
+        ':'
+        PrimaryExpression > Primary > Literal > NumericLiteral > '1'
+      ','
+      KeyValueProperty
+        PropertyName > '"q"'
+        ':'
+        PrimaryExpression > Primary > Literal > NumericLiteral > '2'
+      ','
+      KeyValueProperty
+        PropertyName
+          '['
+          PrimaryExpression > Primary > Identifier > 'a'
+          ']'
+        ':'
+        PrimaryExpression > Primary > Literal > NumericLiteral > '3'
+      '}'
+    ')'
+    Statement > ExpressionStatement
+      ExpressionSequence > CallExpression
+        MemberExpression
+          PrimaryExpression > Primary > Identifier > 'console'
+          '.'
+          IdentifierName > Identifier > 'log'
+        Arguments
+          '('
+          Argument > PrimaryExpression > Primary > Identifier > 'key'
+          ')'
+      Eos > ';'
+  SourceElement > StatementListItem > Statement > ForOfStatement
+    'for'
+    '('
+    ForTarget
+      'const'
+      BindingTarget > Identifier > 'value'
+    'of'
+    PrimaryExpression > Primary > ArrayLiteral
+      '['
+      ArrayElement > PrimaryExpression > Primary > Literal > NumericLiteral > '1'
+      ','
+      ArrayElement > PrimaryExpression > Primary > Literal > NumericLiteral > '2'
+      ','
+      ArrayElement > PrimaryExpression > Primary > Literal > NumericLiteral > '3'
+      ']'
+    ')'
+    Statement > Block
+      '{'
+      '}'
+  SourceElement > StatementListItem > Statement > WhileStatement
+    'while'
+    '('
+    ExpressionSequence > RelationalExpression
+      PrimaryExpression > Primary > Identifier > 'x'
+      '>'
+      PrimaryExpression > Primary > Literal > NumericLiteral > '0'
+    ')'
+    Statement > ExpressionStatement
+      ExpressionSequence > PostfixExpression
+        PrimaryExpression > Primary > Identifier > 'x'
+        '--'
+      Eos > ';'
+  SourceElement > StatementListItem > Statement > DoWhileStatement
+    'do'
+    Statement > Block
+      '{'
+      StatementListItem > Statement > ExpressionStatement
+        ExpressionSequence > PostfixExpression
+          PrimaryExpression > Primary > Identifier > 'x'
+          '++'
+        Eos > ';'
+      '}'
+    'while'
+    '('
+    ExpressionSequence > RelationalExpression
+      PrimaryExpression > Primary > Identifier > 'x'
+      '<'
+      PrimaryExpression > Primary > Literal > NumericLiteral > '3'
+    ')'
+    ';'
+  SourceElement > StatementListItem > Statement > LabelledStatement
+    Identifier > 'outer'
+    ':'
+    Statement > ForStatement
+      'for'
+      '('
+      ';'
+      ';'
+      ')'
+      Statement > Block
+        '{'
+        StatementListItem > Statement > ForStatement
+          'for'
+          '('
+          ';'
+          ';'
+          ')'
+          Statement > BreakStatement
+            'break'
+            Identifier > 'outer'
+            Eos > ';'
+        '}'
+  SourceElement > StatementListItem > Statement > TryStatement
+    'try'
+    Block
+      '{'
+      StatementListItem > Statement > ThrowStatement
+        'throw'
+        ExpressionSequence > PrimaryExpression > Primary > NewExpression
+          'new'
+          NewTarget > Primary > Identifier > 'Error'
+          Arguments
+            '('
+            Argument > PrimaryExpression > Primary > Literal > '"bad"'
+            ')'
+        Eos > ';'
+      '}'
+    CatchClause
+      'catch'
+      '('
+      BindingTarget > Identifier > 'e'
+      ')'
+      Block
+        '{'
+        StatementListItem > Statement > ExpressionStatement
+          ExpressionSequence > CallExpression
+            MemberExpression
+              PrimaryExpression > Primary > Identifier > 'console'
+              '.'
+              IdentifierName > Identifier > 'log'
+            Arguments
+              '('
+              Argument > MemberExpression
+                PrimaryExpression > Primary > Identifier > 'e'
+                '.'
+                IdentifierName > Identifier > 'message'
+              ')'
+          Eos > ';'
+        '}'
+    FinallyClause
+      'finally'
+      Block
+        '{'
+        StatementListItem > Statement > ExpressionStatement
+          ExpressionSequence > AssignmentExpression
+            PrimaryExpression > Primary > Identifier > 'x'
+            AssignmentOperator > '='
+            PrimaryExpression > Primary > Literal > 'null'
+          Eos > ';'
+        '}'
+  SourceElement > StatementListItem > Declaration
+    LexicalDeclaration
+      'let'
+      VariableDeclarator
+        BindingTarget > Identifier > 'p'
+        '='
+        PrimaryExpression > Primary > Literal > NumericLiteral > '1'
+    Eos (inserted)
+  SourceElement > StatementListItem > Declaration
+    LexicalDeclaration
+      'let'
+      VariableDeclarator
+        BindingTarget > Identifier > 'q'
+        '='
+        PrimaryExpression > Primary > Identifier > 'p'
+    Eos (inserted)
+  SourceElement > StatementListItem > Statement > ExpressionStatement
+    ExpressionSequence > PrefixExpression
+      '++'
+      PrimaryExpression > Primary > Identifier > 'q'
+    Eos (inserted)
+  SourceElement > StatementListItem > Declaration
+    LexicalDeclaration
+      'const'
+      VariableDeclarator
+        BindingTarget > Identifier > 'f'
+        '='
+        ArrowFunction
+          ArrowParameters > FormalParameters
+            '('
+            ')'
+          '=>'
+          FunctionBody
+            '{'
+            '}'
+    Eos (inserted)
+  SourceElement > StatementListItem > Statement > ExpressionStatement
+    ExpressionSequence > CallExpression
+      MemberExpression
+        PrimaryExpression > Primary > ArrayLiteral
+          '['
+          ArrayElement > PrimaryExpression > Primary > Literal > NumericLiteral > '1'
+          ','
+          ArrayElement > PrimaryExpression > Primary > Literal > NumericLiteral > '2'
+          ']'
+        '.'
+        IdentifierName > Identifier > 'map'
+      Arguments
+        '('
+        Argument > PrimaryExpression > Primary > Identifier > 'f'
+        ')'
+    Eos (inserted)
+  EOF
+--- Syntax Errors: 0 ---

@@ -1,25 +1,17 @@
-/*
- * JavaScript (ES2025) lexer - compilers project, part 1
- * Damascus University, Faculty of Information Engineering, 4th year AI.
- *
- * ANTLR takes the longest match, and on a tie the rule written first wins.
- * That's why keywords come before IDENTIFIER and error rules come last.
- */
+
 lexer grammar JSLexer;
 
 options {
     superClass = JSLexerBase;
 }
 
-// bad tokens go here, JSLexerBase reports them as errors
+
 channels { ERRORS }
 
-// only set from code (onCloseBrace)
+
 tokens { TEMPLATE_EXPR_END }
 
 
-// comments
-// HIDDEN instead of skip so we can still print them
 
 MULTI_LINE_COMMENT  : '/*' .*? '*/'                -> channel(HIDDEN) ;
 SINGLE_LINE_COMMENT : '//' ~[\r\n\u2028\u2029]*    -> channel(HIDDEN) ;
@@ -122,8 +114,6 @@ BOOLEAN      : 'true' | 'false' ;
 
 
 // keywords
-// must stay above IDENTIFIER. of/get/set/from/as are left out on purpose,
-// they're only keywords in some places so the parser handles them
 
 // variable declarations
 VAR   : 'var' ;

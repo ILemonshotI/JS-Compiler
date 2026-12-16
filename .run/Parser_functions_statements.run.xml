@@ -1,0 +1,12 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Parser: statements and functions" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="parser.Main" />
+    <module name="js-compiler" />
+    <option name="PROGRAM_PARAMETERS" value="tests/parser/statements.js tests/parser/functions.js tests/parser/modules.js" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    <method v="2">
+      <option name="Maven.BeforeRunTask" enabled="true" file="$PROJECT_DIR$/pom.xml" goal="generate-sources" />
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

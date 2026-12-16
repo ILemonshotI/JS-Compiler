@@ -1,0 +1,81 @@
+--- Parse Tree ---
+Program
+  SourceElement > ImportDeclaration
+    'import'
+    ImportClause
+      Identifier > 'def'
+      ','
+      ModuleNames
+        '{'
+        ModuleName
+          IdentifierName > Identifier > 'a'
+          'as'
+          IdentifierName > Identifier > 'b'
+        ','
+        ModuleName > IdentifierName > Identifier > 'c'
+        '}'
+    'from'
+    '"./lib.js"'
+    Eos > ';'
+  SourceElement > ImportDeclaration
+    'import'
+    ImportClause > NamespaceImport
+      '*'
+      'as'
+      Identifier > 'all'
+    'from'
+    '"./all.js"'
+    Eos > ';'
+  SourceElement > ImportDeclaration
+    'import'
+    '"./side-effect.js"'
+    Eos > ';'
+  SourceElement > ExportDeclaration
+    'export'
+    Declaration
+      LexicalDeclaration
+        'const'
+        VariableDeclarator
+          BindingTarget > Identifier > 'version'
+          '='
+          PrimaryExpression > Primary > Literal > NumericLiteral > '1'
+      Eos > ';'
+  SourceElement > ExportDeclaration
+    'export'
+    Declaration > FunctionDeclaration
+      'function'
+      Identifier > 'hello'
+      FormalParameters
+        '('
+        ')'
+      FunctionBody
+        '{'
+        '}'
+  SourceElement > ExportDeclaration
+    'export'
+    ModuleNames
+      '{'
+      ModuleName > IdentifierName > Identifier > 'b'
+      ','
+      ModuleName
+        IdentifierName > Identifier > 'c'
+        'as'
+        IdentifierName > Identifier > 'default2'
+      '}'
+    Eos > ';'
+  SourceElement > ExportDeclaration
+    'export'
+    '*'
+    'from'
+    '"./other.js"'
+    Eos > ';'
+  SourceElement > ExportDeclaration
+    'export'
+    'default'
+    ClassExpression
+      'class'
+      ClassTail
+        '{'
+        '}'
+  EOF
+--- Syntax Errors: 0 ---

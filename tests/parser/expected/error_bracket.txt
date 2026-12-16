@@ -1,0 +1,2 @@
+--- Syntax Errors: 1 ---
+Error at 2:17 Unexpected token ';', expected ']'
