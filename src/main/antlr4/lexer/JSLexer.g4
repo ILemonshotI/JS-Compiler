@@ -22,7 +22,7 @@ UNTERMINATED_COMMENT : '/*' ( ~'*' | '*'+ ~[*/] )* '*'* EOF -> channel(ERRORS) ;
 
 // regex  /ab+c/gi
 // regexAllowed() checks the previous token to tell regex from divide.
-// above the operators so "/=abc/" is still a regex
+// "/=abc/" is a regex and not "/=" because the longest match wins
 
 REGEX_LITERAL
     : '/' RegexFirstChar RegexChar* { regexAllowed() }? '/' IdPart*

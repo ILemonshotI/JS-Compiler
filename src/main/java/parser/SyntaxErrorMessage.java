@@ -20,7 +20,10 @@ class SyntaxErrorMessage {
         Token token = e.getOffendingToken();
         String message = badStatementStart(e, token);
         if (message == null) {
-            message = "Unexpected " + describe(token) + hint(parser, token, expectedTokens(parser, e));
+            // "super" was read, but what comes after it doesn't fit (superAccessAhead)
+            boolean afterSuper = e.getCtx() instanceof JSParser.PrimaryContext p && p.SUPER() != null;
+            message = "Unexpected " + describe(token)
+                    + (afterSuper ? ", expected '(', '.' or '[' after 'super'" : hint(parser, token, expectedTokens(parser, e)));
         }
         return SourceError.at(token, message);
     }

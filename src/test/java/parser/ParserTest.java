@@ -88,6 +88,8 @@ class ParserTest {
         "[1, 2                     # 1:6 Unexpected end of input, expected ']'",
         "function f() { a          # 1:17 Unexpected end of input, expected '}'",
         "a ? b                     # 1:6 Unexpected end of input, expected ':'",
+        "class A { b() { super; } }  # 1:22 Unexpected token ';', expected '(', '.' or '[' after 'super'",
+        "f(super)                  # 1:8 Unexpected token ')', expected '(', '.' or '[' after 'super'",
         "if (a) b; else c; else d  # 1:19 Unexpected token 'else'",
         "function () { }           # 1:1 A function statement needs a name and can't be called directly, use (function ...)",
         "if (a) let b = 1          # 1:8 A declaration can't be the body of a statement, put it inside { }",
